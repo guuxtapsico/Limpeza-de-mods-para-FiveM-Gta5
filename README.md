@@ -1,20 +1,24 @@
 # GX Limpeza - FiveM / GTA V
 
 ![Windows](https://img.shields.io/badge/Windows-10%2F11-F57F00?style=for-the-badge&logo=windows&logoColor=white&labelColor=111111)
-![CSharp](https://img.shields.io/badge/C%23-WinForms-F57F00?style=for-the-badge&logo=csharp&logoColor=white&labelColor=111111)
-![Status](https://img.shields.io/badge/status-em%20desenvolvimento-F57F00?style=for-the-badge&labelColor=111111)
+![CSharp](https://img.shields.io/badge/C%23-WPF-F57F00?style=for-the-badge&logo=csharp&logoColor=white&labelColor=111111)
+![Status](https://img.shields.io/badge/versao-0.3.1-F57F00?style=for-the-badge&labelColor=111111)
 
-Tira mods, ReShade, ENB e scripts do FiveM e do GTA V num lugar só. Você vê a lista do que vai sair, desmarca o que quer manter e limpa.
+Use o **GX Limpeza** para localizar mods, scripts e efeitos gráficos do FiveM e do GTA V no Windows. Cada jogo pode ser analisado separadamente.
 
-![GX Limpeza](docs/preview.png)
+**[Baixar GX Limpeza 0.3.1 para Windows (.exe)](https://github.com/guuxtapsico/Limpeza-de-mods-para-FiveM-Gta5/releases/download/v0.3.1/GX-Limpeza.exe)** · [Notas da versão e SHA-256](https://github.com/guuxtapsico/Limpeza-de-mods-para-FiveM-Gta5/releases/tag/v0.3.1)
+
+![GX Limpeza com arquivos de exemplo](docs/preview.png)
 
 ## Como usar
 
-1. Abra o `GX Limpeza.exe`. Ele acha o FiveM e o GTA V sozinho. Se não achar, use **Trocar pasta**.
-2. Escolha o que limpar: **FiveM**, **GTA V** ou os dois.
-3. Clique em **Ver o que vai sair**. Isso só monta a lista, não apaga nada.
-4. Desmarque na lista o que quiser manter. A caixinha do grupo marca ou desmarca tudo do jogo.
-5. Clique em **Limpar agora** e confirme. Cada item mostra ✓ se saiu ou ⚠ se deu erro.
+1. Baixe e abra **`GX-Limpeza.exe`** no Windows 10 ou 11 com .NET Framework 4.8. As imagens e a interface estão embutidas no programa.
+2. Confira as pastas detectadas. Para escolher outra, clique no caminho ou em **Selecionar pasta**. Se a instalação mudou, use **Buscar jogos**.
+3. Ative os jogos que pretende analisar. Clique em **Analisar arquivos**.
+4. Confira os itens e o tamanho da seleção. Desmarque o que quiser manter. Passe o mouse sobre um item para ver o caminho completo. A caixa de cada grupo altera a seleção do jogo inteiro.
+5. Feche os jogos, clique em **Limpar seleção** e confira o resumo. Para prosseguir, clique em **Excluir itens**.
+
+**A exclusão é permanente.** Uma pasta selecionada inclui todo o conteúdo. Faça uma cópia do que quiser guardar. O tamanho exibido soma os tamanhos dos arquivos e pode diferir do espaço liberado no disco.
 
 ## O que ele limpa
 
@@ -23,7 +27,7 @@ Tira mods, ReShade, ENB e scripts do FiveM e do GTA V num lugar só. Você vê a
 - Conteúdo das pastas `mods` e `plugins`
 - `reshade-shaders`, `ReShade` e `ShaderCache`
 - `CitizenFX\cache\priv`
-- `citizen` (o FiveM baixa de novo quando abrir)
+- `citizen` (desmarcada por padrão, exige novo download ao abrir o FiveM)
 
 ### GTA V (pasta do jogo)
 
@@ -40,52 +44,38 @@ Pastas `mods`, `scripts`, `plugins`, `reshade-shaders`, `enbseries` e arquivos d
 
 </details>
 
-## Segurança
+## Verificações
 
-- Nada é apagado sem você confirmar. **Ver o que vai sair** só mostra a lista.
-- Só o que estiver marcado na lista é apagado.
-- O GTA V só é limpo se a pasta tiver o `GTA5.exe`.
-- Avisa se o FiveM ou o GTA V estiver aberto antes de limpar.
-- Seus saves e sua conta não são tocados.
+- O FiveM precisa de `CitizenFX.ini` e o GTA V precisa de `GTA5.exe`, `GTA5_Enhanced.exe` ou `PlayGTAV.exe`.
+- Selecione pastas locais. Links simbólicos e junções são ignorados. Confira os avisos na lista.
+- A análise não remove nada. Apenas itens marcados entram na confirmação. A troca de pasta ou de jogo exige nova análise.
+- A limpeza é bloqueada se o programa detectar FiveM ou GTA V em execução.
+- O programa confere caminhos, tipos, tamanhos e datas de alteração antes de remover cada item. Falhas de acesso durante a exclusão podem deixar uma pasta parcialmente limpa. Veja o resultado por item e analise de novo.
 
-## Como compilar
+## Compilação e testes
 
-Abra o PowerShell na pasta do projeto e rode:
+Requisitos do projeto: Windows 10 ou 11 com .NET Framework 4.8 e PowerShell. A compilação usa o compilador C# do Windows.
 
 ```powershell
 .\build.ps1
+.\tests\run.ps1
 ```
 
-O executável fica em `dist\GX Limpeza.exe`. Ele não vem no repositório; cada push na `main` também gera o `.exe` nos artefatos do GitHub Actions.
-
-Requisitos: Windows 10 ou 11, .NET Framework 4 (já vem no Windows, com o `csc.exe`) e PowerShell.
+A compilação grava `dist\GX Limpeza.exe`. Os testes criam instalações fictícias numa pasta temporária. O GitHub Actions compila e testa o projeto na branch `main` e publica o executável como artefato.
 
 ## Estrutura
 
-```text
-.
-├── assets/
-│   ├── GXCleaner.ico      ícone do programa
-│   ├── gx-logo.png        logo GX do topo
-│   ├── fivem.png          imagem do cartão do FiveM
-│   └── gtav.jpg           imagem do cartão do GTA V
-├── docs/
-│   └── preview.png        print usado neste README
-├── dist/
-│   └── .gitkeep
-├── src/
-│   └── GXCleanerGui.cs    o programa inteiro
-├── build.ps1
-├── README.md
-├── CHANGELOG.md
-├── CONTRIBUTING.md
-├── SECURITY.md
-└── LICENSE
-```
+- `src\Main.xaml` contém o tema e a interface.
+- `src\Skyline.cs` desenha a paisagem em pixel art do cabeçalho.
+- `src\GXCleanerGui.cs` controla a janela, as seleções e as confirmações.
+- `src\Cleaner.cs` localiza os jogos, analisa e remove itens.
+- `tests\` contém os testes do mecanismo de limpeza.
+- `assets\` contém o ícone, o logo e as imagens dos jogos.
+- `docs\preview.png` mostra a análise de uma instalação fictícia.
 
 ## Observação sobre o Windows
 
-Executáveis sem assinatura digital podem ser marcados pelo Windows SmartScreen ou por antivírus. Para distribuir publicamente, o ideal é assinar o `.exe` com um certificado de Code Signing.
+Executáveis sem assinatura digital podem ser marcados pelo Windows SmartScreen ou por antivírus. A versão 0.3.1 não possui assinatura digital. Compare o SHA-256 do arquivo com o valor publicado na página da versão.
 
 ## Aviso
 

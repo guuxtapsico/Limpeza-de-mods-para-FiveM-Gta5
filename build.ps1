@@ -1,7 +1,8 @@
 $ErrorActionPreference = "Stop"
 
 $projectRoot = Split-Path -Parent $MyInvocation.MyCommand.Path
-$src = Join-Path $projectRoot "src\GXCleanerGui.cs"
+$sources = Get-ChildItem -LiteralPath (Join-Path $projectRoot "src") -Filter "*.cs" | ForEach-Object { $_.FullName }
+$view = Join-Path $projectRoot "src\Main.xaml"
 $assets = Join-Path $projectRoot "assets"
 $icon = Join-Path $assets "GXCleaner.ico"
 $dist = Join-Path $projectRoot "dist"
@@ -25,7 +26,8 @@ if (-not (Test-Path -LiteralPath $csc)) {
     throw "csc.exe do .NET Framework nao encontrado."
 }
 
-$resources = @("/resource:$icon,GXCleanerIcon")
+$wpf = Join-Path (Split-Path -Parent $csc) "WPF"
+$resources = @("/resource:$icon,GXCleanerIcon", "/resource:$view,Main.xaml")
 foreach ($image in $images) {
     $path = Join-Path $assets $image[0]
     if (-not (Test-Path -LiteralPath $path)) { throw "Imagem nao encontrada: $path" }
@@ -40,10 +42,16 @@ foreach ($image in $images) {
     /win32icon:"$icon" `
     /out:"$out" `
     /reference:System.Windows.Forms.dll `
+    /optimize+ `
+    /reference:System.Xaml.dll `
+    /reference:"$wpf\WindowsBase.dll" `
+    /reference:"$wpf\PresentationCore.dll" `
+    /reference:"$wpf\PresentationFramework.dll" `
+    /reference:"$wpf\UIAutomationTypes.dll" `
     /reference:System.Drawing.dll `
     /reference:Microsoft.CSharp.dll `
     $resources `
-    "$src"
+    $sources
 
 if ($LASTEXITCODE -ne 0) {
     throw "A compilacao falhou."

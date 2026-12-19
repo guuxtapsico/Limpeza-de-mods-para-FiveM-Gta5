@@ -7,7 +7,7 @@ O GX Limpeza remove arquivos e pastas relacionados a mods. Por isso, antivirus e
 ## Recomendacoes
 
 - Compile o projeto pelo `build.ps1` quando possivel.
-- Use o modo `Simular` antes da limpeza real.
+- Revise a seleção após usar **Analisar arquivos**. A exclusão é permanente.
 - Distribua executaveis assinados digitalmente quando o projeto for publico.
 - Nao execute versoes modificadas de fontes desconhecidas.
 

@@ -18,6 +18,10 @@ jobs:
         shell: pwsh
         run: .\build.ps1
 
+      - name: Test cleaning in temporary directories
+        shell: pwsh
+        run: .\tests\run.ps1
+
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
